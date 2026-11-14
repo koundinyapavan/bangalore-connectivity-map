@@ -7219,14 +7219,14 @@
   },
   {
     "aliases": [],
-    "record_origin": "Secondary directory",
-    "evidence": "Secondary directory; official catalogue unavailable",
-    "review_note": "Not found on a developer page. Aggregators report 3 BHK (1,735–1,945 sq ft) from about ₹1.84 Cr on 11 acres; RERA registration unconfirmed.",
+    "record_origin": "Official catalogue",
+    "evidence": "Official catalogue",
+    "review_note": "3 BHK only (1,735–1,945 sq ft super built-up), 3 towers on about 11 acres, aggregators quote ₹1.82–2.06 Cr all-in; unit count conflicts (512 / 725 / 800). No site-level coordinate found: the only geo values were Hoskote locality and an Assetz office point, so no pin is placed.",
     "record_kind": "Project / society",
     "nearest_running_or_uc": null,
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
     "checked_date": "2026-11-14",
-    "identity_review": "Secondary directory only; developer page and RERA registration not found",
+    "identity_review": "Assetz page carries the RERA number; K-RERA portal not queried; one aggregator still says registration under process",
     "availability": "Not checked",
     "three_bhk": "Not checked",
     "walk_route": "Not checked",
@@ -7237,11 +7237,13 @@
     "builder": "Assetz",
     "property_name": "Assetz Naru and Nami",
     "sources": [
-      "https://housiey.com/projects/assetz-naru-and-nami"
+      "https://www.assetzproperty.com/upcoming-projects/assetz-hoskote/",
+      "https://housiey.com/projects/assetz-naru-and-nami",
+      "https://www.homebazaar.com/assetz-naru-and-nami-hoskote-8662"
     ],
     "area": "Hoskote / Whitefield–Hoskote Road (SH-35)",
     "property_type": "apartment",
-    "stage_reported": "Aggregators only: RERA possession reported as Jan 2032 or Dec 2030; no RERA number found",
+    "stage_reported": "Assetz \"Assetz Hoskote\" upcoming-projects page and aggregators give K-RERA PRM/KA/RERA/1250/304/PR/081026/009004 (8 Oct 2026 per number date code); possession reported as Jan 2032 (Housiey) or Dec 2030 (HomeBazaar); Housiey says 5% built on 11 Nov 2026",
     "latitude": null,
     "longitude": null,
     "coordinate_source": "",
@@ -10383,34 +10385,97 @@
     "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown"
   },
   {
-    "aliases": [],
+    "builder": "Brigade",
+    "property_name": "Brigade Autograph",
+    "aliases": [
+      "Brigade Granada"
+    ],
     "record_origin": "Official catalogue",
     "evidence": "Official catalogue",
-    "review_note": "Developer page: 1, 2, 3 & 4 BHK from ₹1.07 Cr*, 40 acres. Aggregators disagree on location (Budigere Cross vs Kadugodi) and on price (₹1.07 vs ₹1.79 Cr), so no pin is placed.",
+    "sources": [
+      "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-autograph",
+      "https://github.com/koundinyapavan/bangalore-connectivity-map/pull/3"
+    ],
+    "area": "Konadasapura",
+    "property_type": "apartment",
+    "stage_reported": "Developer page: new launch (formerly Brigade Granada, renamed Autograph); K-RERA PRM/KA/RERA/1251/446/PR/071126/009091 (7 Nov 2026 per number date code); 40-acre mixed-use township",
+    "longitude": 77.760092,
+    "latitude": 13.046143,
+    "coordinate_source": "PR #3 head 2ec1fcc: csv",
+    "coordinate_quality": "Inherited PR pin; not independently checked",
+    "review_note": "Same project as Brigade Granada (renamed Autograph, confirmed by the user). Developer page: 1, 2, 3 & 4 BHK from ₹1.07 Cr*, 40 acres, Whitefield–Kadugodi, East Bengaluru. The inherited Granada pin (Konadasapura) is kept; the developer page gives no map point and aggregators place it at Budigere Cross or Kadugodi.",
     "record_kind": "Project / society",
-    "nearest_running_or_uc": null,
+    "line_distances": [
+      {
+        "line": "Purple",
+        "metro_status": "Operating",
+        "station": "Whitefield (Kadugodi)",
+        "aerial_km": 5.585
+      },
+      {
+        "line": "Green",
+        "metro_status": "Operating",
+        "station": "Sampige Road",
+        "aerial_km": 21.425
+      },
+      {
+        "line": "Yellow",
+        "metro_status": "Operating",
+        "station": "Bommanahalli",
+        "aerial_km": 20.877
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Operating",
+        "station": "Tavarekere",
+        "aerial_km": 21.616
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Under construction",
+        "station": "Nagawara",
+        "aerial_km": 14.642
+      },
+      {
+        "line": "Blue",
+        "metro_status": "Under construction",
+        "station": "Saraswathi Nagar",
+        "aerial_km": 9.965
+      },
+      {
+        "line": "Orange",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Kempapura",
+        "aerial_km": 16.831
+      },
+      {
+        "line": "Grey",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Hosahalli",
+        "aerial_km": 24.816
+      },
+      {
+        "line": "Red",
+        "metro_status": "State-approved proposal; Union approval not verified",
+        "station": "Carmelaram",
+        "aerial_km": 16.959
+      }
+    ],
+    "nearest_running_or_uc": {
+      "line": "Purple",
+      "metro_status": "Operating",
+      "station": "Whitefield (Kadugodi)",
+      "aerial_km": 5.585
+    },
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
     "checked_date": "2026-11-14",
-    "identity_review": "Developer page lists a K-RERA number; registration not independently checked on the K-RERA portal",
+    "identity_review": "Catalogue name / lead only; project-level legal validation outstanding",
     "availability": "Not checked",
     "three_bhk": "Not checked",
     "walk_route": "Not checked",
     "exhaustive": false,
-    "line_distances": [],
-    "map_name": null,
-    "map_admission": "Not mapped: no resolved project point",
-    "builder": "Brigade",
-    "property_name": "Brigade Autograph",
-    "sources": [
-      "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-autograph"
-    ],
-    "area": "Whitefield–Kadugodi Road",
-    "property_type": "apartment",
-    "stage_reported": "Developer page: new launch; K-RERA PRM/KA/RERA/1251/446/PR/071126/009091 (7 Nov 2026 per number date code); 40-acre mixed-use township",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_source": "",
-    "coordinate_quality": "Unresolved: developer page gives no map point"
+    "map_name": "Brigade Autograph",
+    "map_admission": "Mapped: inherited data, fields need verification"
   },
   {
     "builder": "Brigade",
@@ -11826,96 +11891,6 @@
     "walk_route": "Not checked",
     "exhaustive": false,
     "map_name": "Brigade Golden Triangle",
-    "map_admission": "Mapped: inherited data, fields need verification"
-  },
-  {
-    "builder": "Brigade",
-    "property_name": "Brigade Granada",
-    "aliases": [],
-    "record_origin": "PR #3",
-    "evidence": "Inherited map record; individual project data not fully audited",
-    "sources": [
-      "https://github.com/koundinyapavan/bangalore-connectivity-map/pull/3"
-    ],
-    "area": "Konadasapura",
-    "property_type": "apartment",
-    "stage_reported": "uc (inherited PR; not revalidated)",
-    "longitude": 77.760092,
-    "latitude": 13.046143,
-    "coordinate_source": "PR #3 head 2ec1fcc: csv",
-    "coordinate_quality": "Inherited PR pin; not independently checked",
-    "review_note": "",
-    "record_kind": "Project / society",
-    "line_distances": [
-      {
-        "line": "Purple",
-        "metro_status": "Operating",
-        "station": "Whitefield (Kadugodi)",
-        "aerial_km": 5.585
-      },
-      {
-        "line": "Green",
-        "metro_status": "Operating",
-        "station": "Sampige Road",
-        "aerial_km": 21.425
-      },
-      {
-        "line": "Yellow",
-        "metro_status": "Operating",
-        "station": "Bommanahalli",
-        "aerial_km": 20.877
-      },
-      {
-        "line": "Pink",
-        "metro_status": "Operating",
-        "station": "Tavarekere",
-        "aerial_km": 21.616
-      },
-      {
-        "line": "Pink",
-        "metro_status": "Under construction",
-        "station": "Nagawara",
-        "aerial_km": 14.642
-      },
-      {
-        "line": "Blue",
-        "metro_status": "Under construction",
-        "station": "Saraswathi Nagar",
-        "aerial_km": 9.965
-      },
-      {
-        "line": "Orange",
-        "metro_status": "Union-approved Phase 3",
-        "station": "Kempapura",
-        "aerial_km": 16.831
-      },
-      {
-        "line": "Grey",
-        "metro_status": "Union-approved Phase 3",
-        "station": "Hosahalli",
-        "aerial_km": 24.816
-      },
-      {
-        "line": "Red",
-        "metro_status": "State-approved proposal; Union approval not verified",
-        "station": "Carmelaram",
-        "aerial_km": 16.959
-      }
-    ],
-    "nearest_running_or_uc": {
-      "line": "Purple",
-      "metro_status": "Operating",
-      "station": "Whitefield (Kadugodi)",
-      "aerial_km": 5.585
-    },
-    "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
-    "checked_date": "2026-10-25",
-    "identity_review": "Catalogue name / lead only; project-level legal validation outstanding",
-    "availability": "Not checked",
-    "three_bhk": "Not checked",
-    "walk_route": "Not checked",
-    "exhaustive": false,
-    "map_name": "Brigade Granada",
     "map_admission": "Mapped: inherited data, fields need verification"
   },
   {
@@ -20981,26 +20956,91 @@
     "sources": [
       "https://embassyindia.com/project/embassy-greenshore/"
     ],
-    "area": "",
-    "property_type": "Not checked",
-    "stage_reported": "Not checked",
-    "longitude": null,
-    "latitude": null,
-    "coordinate_source": "",
-    "coordinate_quality": "Unresolved",
-    "review_note": "",
+    "area": "Hunasamaranahalli, Devanahalli (airport side)",
+    "property_type": "apartment",
+    "stage_reported": "Developer page: K-RERA PRM/KA/RERA/1250/303/PR/201125/008265 (20 Nov 2025 per number date code); Phase 1 launched Dec 2025, Phase 2 launch not confirmed on official sources",
+    "longitude": 77.624236,
+    "latitude": 13.202993,
+    "coordinate_source": "https://embassyindia.com/project/embassy-greenshore/",
+    "coordinate_quality": "Developer page Google Maps embed centre (place \"Embassy Greenshore\"); not a surveyed site point",
+    "review_note": "No separate Phase 2 registration number was seen; this one pin covers both phases. A civil case listed by one aggregator is unverified.",
     "record_kind": "Project / society",
-    "line_distances": [],
-    "nearest_running_or_uc": null,
+    "line_distances": [
+      {
+        "line": "Purple",
+        "metro_status": "Operating",
+        "station": "Krishnarajapura",
+        "aerial_km": 23.315
+      },
+      {
+        "line": "Green",
+        "metro_status": "Operating",
+        "station": "Peenya",
+        "aerial_km": 21.313
+      },
+      {
+        "line": "Yellow",
+        "metro_status": "Operating",
+        "station": "RV Road",
+        "aerial_km": 31.72
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Operating",
+        "station": "Tavarekere",
+        "aerial_km": 30.52
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Under construction",
+        "station": "Nagawara",
+        "aerial_km": 17.989
+      },
+      {
+        "line": "Blue",
+        "metro_status": "Under construction",
+        "station": "Doddajala",
+        "aerial_km": 2.741
+      },
+      {
+        "line": "Orange",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Kempapura",
+        "aerial_km": 17.848
+      },
+      {
+        "line": "Grey",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Kamakshipalya",
+        "aerial_km": 26.464
+      },
+      {
+        "line": "Red",
+        "metro_status": "State-approved proposal; Union approval not verified",
+        "station": "Hebbal",
+        "aerial_km": 18.244
+      }
+    ],
+    "nearest_running_or_uc": {
+      "line": "Blue",
+      "metro_status": "Under construction",
+      "station": "Doddajala",
+      "aerial_km": 2.741
+    },
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
-    "checked_date": "2026-10-25",
+    "checked_date": "2026-11-14",
     "identity_review": "Catalogue name / lead only; project-level legal validation outstanding",
     "availability": "Not checked",
     "three_bhk": "Not checked",
     "walk_route": "Not checked",
     "exhaustive": false,
-    "map_name": null,
-    "map_admission": "Not mapped: no resolved project point"
+    "map_name": "Embassy Greenshore",
+    "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown",
+    "corridor": "North",
+    "config": "2, 3 & 4 BHK (press release); 878 units across two phases per release",
+    "map_status": "uc",
+    "possession": "Not confirmed (aggregators say Dec 2030 or Dec 2031)",
+    "price_note": "Price not shown on the developer page (script-rendered)"
   },
   {
     "builder": "Embassy",
@@ -21756,6 +21796,103 @@
     "exhaustive": false,
     "map_name": "Embassy Verde",
     "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown"
+  },
+  {
+    "builder": "Godrej",
+    "property_name": "Barca at Godrej MSR City",
+    "aliases": [
+      "Godrej Shettigere"
+    ],
+    "record_origin": "Official catalogue",
+    "evidence": "Official catalogue",
+    "sources": [
+      "https://www.godrejproperties.com/bengaluru/residential/barca-at-godrej-msr-city"
+    ],
+    "area": "Yerthiganahalli, Shettigere (Godrej MSR City township)",
+    "property_type": "apartment",
+    "stage_reported": "Developer page: listed for sale; K-RERA PRM/KA/RERA/1250/303/PR/010425/007644 (1 Apr 2025 per number date code); developer possession 28 Feb 2030",
+    "longitude": 77.6573202,
+    "latitude": 13.1941044,
+    "coordinate_source": "https://www.godrejproperties.com/bengaluru/residential/barca-at-godrej-msr-city",
+    "coordinate_quality": "Developer page geolocation_coordinates (7 dp); entrance unverified",
+    "review_note": "A separate registration inside the Godrej MSR City township, which already has an inherited pin about 0.8 km away; kept as its own record.",
+    "record_kind": "Project / society",
+    "line_distances": [
+      {
+        "line": "Purple",
+        "metro_status": "Operating",
+        "station": "Krishnarajapura",
+        "aerial_km": 21.705
+      },
+      {
+        "line": "Green",
+        "metro_status": "Operating",
+        "station": "Yeshwantpur",
+        "aerial_km": 22.274
+      },
+      {
+        "line": "Yellow",
+        "metro_status": "Operating",
+        "station": "Central Silk Board",
+        "aerial_km": 31.141
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Operating",
+        "station": "Tavarekere",
+        "aerial_km": 30.059
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Under construction",
+        "station": "Nagawara",
+        "aerial_km": 17.356
+      },
+      {
+        "line": "Blue",
+        "metro_status": "Under construction",
+        "station": "Doddajala",
+        "aerial_km": 1.514
+      },
+      {
+        "line": "Orange",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Kempapura",
+        "aerial_km": 17.676
+      },
+      {
+        "line": "Grey",
+        "metro_status": "Union-approved Phase 3",
+        "station": "KHB Colony",
+        "aerial_km": 27.1
+      },
+      {
+        "line": "Red",
+        "metro_status": "State-approved proposal; Union approval not verified",
+        "station": "Hebbal",
+        "aerial_km": 18.326
+      }
+    ],
+    "nearest_running_or_uc": {
+      "line": "Blue",
+      "metro_status": "Under construction",
+      "station": "Doddajala",
+      "aerial_km": 1.514
+    },
+    "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
+    "checked_date": "2026-11-14",
+    "identity_review": "Developer page shows the RERA number; K-RERA portal not queried",
+    "availability": "Not checked",
+    "three_bhk": "Not checked",
+    "walk_route": "Not checked",
+    "exhaustive": false,
+    "map_name": "Barca at Godrej MSR City",
+    "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown",
+    "corridor": "North",
+    "config": "2 & 3 BHK",
+    "price_note": "Developer-stated 3 BHK \"from\" price on 14 Nov 2026 (₹1.79 Cr); not a quote",
+    "map_status": "uc",
+    "possession": "February 2030 (developer page)"
   },
   {
     "builder": "Godrej",
@@ -23737,91 +23874,96 @@
     "builder": "Godrej",
     "property_name": "Godrej Vanantara",
     "aliases": [],
-    "record_origin": "Secondary directory",
-    "evidence": "Secondary RERA-derived directory; individual record not independently verified",
+    "record_origin": "Official catalogue",
+    "evidence": "Official catalogue",
     "sources": [
-      "https://www.dosl.in/report/godrej-vanantara"
+      "https://www.godrejvanantara.com/"
     ],
-    "area": "Bangalore South",
-    "property_type": "Not checked",
-    "stage_reported": "Not checked",
-    "longitude": 77.600308,
-    "latitude": 12.835733,
-    "coordinate_source": "https://www.openstreetmap.org/way/1432358342",
-    "coordinate_quality": "OSM exact-name feature / alias; entrance and access unverified",
-    "review_note": "",
+    "area": "Hommadevanahalli, Bannerghatta Road",
+    "property_type": "apartment",
+    "stage_reported": "Developer page: newly launched, bookings opened May 2026; K-RERA PRM/KA/RERA/1251/310/PR/130526/008653",
+    "longitude": 77.6021967,
+    "latitude": 12.8379592,
+    "coordinate_source": "https://www.godrejvanantara.com/",
+    "coordinate_quality": "Developer-stated project location (RERA Form A address, Hommadevanahalli); entrance unverified",
+    "review_note": "Aggregators give 33–38 acres and possession Nov 2030, conflicting with the developer site.",
     "record_kind": "Project / society",
     "line_distances": [
       {
         "line": "Purple",
         "metro_status": "Operating",
         "station": "Rajarajeshwari Nagar",
-        "aerial_km": 14.226
+        "aerial_km": 14.16
       },
       {
         "line": "Green",
         "metro_status": "Operating",
         "station": "Konanakunte Cross",
-        "aerial_km": 7.185
+        "aerial_km": 7.104
       },
       {
         "line": "Yellow",
         "metro_status": "Operating",
         "station": "Hosa Road",
-        "aerial_km": 6.858
+        "aerial_km": 6.549
       },
       {
         "line": "Pink",
         "metro_status": "Operating",
         "station": "Kalena Agrahara",
-        "aerial_km": 4.039
+        "aerial_km": 3.84
       },
       {
         "line": "Pink",
         "metro_status": "Under construction",
         "station": "Tavarekere",
-        "aerial_km": 10.426
+        "aerial_km": 10.181
       },
       {
         "line": "Blue",
         "metro_status": "Under construction",
         "station": "Central Silk Board",
-        "aerial_km": 9.422
+        "aerial_km": 9.129
       },
       {
         "line": "Orange",
         "metro_status": "Union-approved Phase 3",
         "station": "JP Nagar 5th Phase",
-        "aerial_km": 7.998
+        "aerial_km": 7.797
       },
       {
         "line": "Grey",
         "metro_status": "Union-approved Phase 3",
         "station": "Hosahalli",
-        "aerial_km": 16.599
+        "aerial_km": 16.448
       },
       {
         "line": "Red",
         "metro_status": "State-approved proposal; Union approval not verified",
         "station": "Koramangala 3rd Block",
-        "aerial_km": 10.344
+        "aerial_km": 10.05
       }
     ],
     "nearest_running_or_uc": {
       "line": "Pink",
       "metro_status": "Operating",
       "station": "Kalena Agrahara",
-      "aerial_km": 4.039
+      "aerial_km": 3.84
     },
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
-    "checked_date": "2026-10-25",
-    "identity_review": "Catalogue name / lead only; project-level legal validation outstanding",
+    "checked_date": "2026-11-14",
+    "identity_review": "Developer page shows the RERA number; K-RERA portal not queried",
     "availability": "Not checked",
     "three_bhk": "Not checked",
     "walk_route": "Not checked",
     "exhaustive": false,
-    "map_name": null,
-    "map_admission": "Not mapped: identity requires primary-source review"
+    "map_name": "Godrej Vanantara",
+    "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown",
+    "corridor": "South",
+    "config": "2 BHK, 3 BHK (2T), 3 BHK (3T), 4.5 BHK",
+    "price_note": "Developer-stated \"from\" price on 14 Nov 2026 (₹1.57 Cr); not a quote",
+    "map_status": "uc",
+    "possession": "October 2031 (developer site); aggregators say Nov 2030"
   },
   {
     "builder": "Godrej",
@@ -33520,33 +33662,100 @@
   },
   {
     "aliases": [],
-    "record_origin": "Secondary directory",
-    "evidence": "Secondary directory; official catalogue unavailable",
-    "review_note": "Not found on a developer page. Aggregators report 62 four-BHK villas (3,750–4,432 sq ft) at ₹5.96–6.80 Cr on 7.39 acres; RERA registration unconfirmed.",
+    "record_origin": "Official catalogue",
+    "evidence": "Official catalogue",
+    "review_note": "Location sources conflict (Sarjapur Road PIN 560035 vs Halasahalli/Thippasandra PIN 560087); the aggregator pin at 77.7525 E sits on the Gunjur/Varthur side. Unit count (62 / about 100 / 123) and acreage (7.39 / about 10 / 10.52) conflict. The developer website is not the nvtquality.com certification body.",
     "record_kind": "Project / society",
-    "nearest_running_or_uc": null,
+    "nearest_running_or_uc": {
+      "line": "Blue",
+      "metro_status": "Under construction",
+      "station": "Kodibeesanahalli",
+      "aerial_km": 7.065
+    },
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
     "checked_date": "2026-11-14",
-    "identity_review": "Secondary directory only; developer page and RERA registration not found",
+    "identity_review": "Name and RERA number found on the K-RERA project list; the project details page and address were not opened",
     "availability": "Not checked",
     "three_bhk": "Not checked",
     "walk_route": "Not checked",
     "exhaustive": false,
-    "line_distances": [],
-    "map_name": null,
-    "map_admission": "Not mapped: no resolved project point",
+    "line_distances": [
+      {
+        "line": "Purple",
+        "metro_status": "Operating",
+        "station": "Nallurahalli",
+        "aerial_km": 7.949
+      },
+      {
+        "line": "Green",
+        "metro_status": "Operating",
+        "station": "RV Road",
+        "aerial_km": 18.701
+      },
+      {
+        "line": "Yellow",
+        "metro_status": "Operating",
+        "station": "Konappana Agrahara",
+        "aerial_km": 11.305
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Operating",
+        "station": "JP Nagar 4th Phase",
+        "aerial_km": 16.517
+      },
+      {
+        "line": "Pink",
+        "metro_status": "Under construction",
+        "station": "Tavarekere",
+        "aerial_km": 16.611
+      },
+      {
+        "line": "Blue",
+        "metro_status": "Under construction",
+        "station": "Kodibeesanahalli",
+        "aerial_km": 7.065
+      },
+      {
+        "line": "Orange",
+        "metro_status": "Union-approved Phase 3",
+        "station": "JP Nagar 4th Phase",
+        "aerial_km": 16.512
+      },
+      {
+        "line": "Grey",
+        "metro_status": "Union-approved Phase 3",
+        "station": "Hosahalli",
+        "aerial_km": 23.769
+      },
+      {
+        "line": "Red",
+        "metro_status": "State-approved proposal; Union approval not verified",
+        "station": "Dommasandra",
+        "aerial_km": 2.895
+      }
+    ],
+    "map_name": "NVT Whispering Hues",
+    "map_admission": "Mapped: sourced identity and project-level point; fields may be unknown",
     "builder": "NVT",
     "property_name": "NVT Whispering Hues",
     "sources": [
-      "https://www.squareyards.com/nvt-whispering-hues-sarjapur-road-bangalore-npd-346727"
+      "https://rera.karnataka.gov.in/viewAllProjects",
+      "https://www.squareyards.com/nvt-whispering-hues-sarjapur-road-bangalore-npd-346727",
+      "https://www.propnewz.com/blog/nvt-whispering-hues-halasahalli-thippasandra-bangalore-review"
     ],
-    "area": "Halasahalli / Thippasandra, Varthur–Sarjapur stretch (sources conflict)",
+    "area": "Halasahalli / Gunjur, Varthur–Sarjapur stretch",
     "property_type": "villa",
-    "stage_reported": "Aggregators only: new launch; RERA number given as PRM/KA/RERA/1251/308/PR/121026/009009 but a 3 Nov 2026 review said no registration existed six weeks earlier",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_source": "",
-    "coordinate_quality": "Unresolved"
+    "stage_reported": "Listed on the K-RERA project list as PRM/KA/RERA/1251/308/PR/121026/009009 (NVT Quality Lifestyle Ventures LLP; 12 Oct 2026 per number date code); possession Aug 2031 per aggregators; launched Oct 2026 per Squareyards",
+    "latitude": 12.910161,
+    "longitude": 77.752479,
+    "coordinate_source": "https://www.squareyards.com/nvt-whispering-hues-sarjapur-road-bangalore-npd-346727",
+    "coordinate_quality": "Aggregator project pin (Squareyards page geo); no developer or RERA point; accuracy unverified",
+    "corridor": "East",
+    "config": "4 BHK villa 3,750 sq ft and 5 BHK villa 4,432 sq ft (PropNewz); Squareyards lists 4 BHK only",
+    "price_note": "Aggregator range ₹5.73–6.80 Cr plus charges; not a quote",
+    "map_status": "uc",
+    "possession": "August 2031 (aggregators; RERA details page not opened)"
   },
   {
     "builder": "Phoenix",

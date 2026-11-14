@@ -2,23 +2,23 @@
   "checked_date": "2026-10-25",
   "builders": 63,
   "catalogue_records": 989,
-  "mapped_records": 533,
-  "new_mapped_records": 258,
+  "mapped_records": 537,
+  "new_mapped_records": 262,
   "retained_or_corrected_legacy_records": 275,
   "original_map_records": 276,
-  "unmapped_catalogue_records": 456,
-  "with_candidate_coordinates": 602,
+  "unmapped_catalogue_records": 452,
+  "with_candidate_coordinates": 605,
   "source_checks": 92,
   "builders_with_additional_candidates": 56,
-  "within_3km_of_any_station": 408,
+  "within_3km_of_any_station": 411,
   "by_line": {
     "Purple": 152,
-    "Blue": 165,
+    "Blue": 167,
     "Green": 80,
     "Pink": 66,
     "Yellow": 47,
     "Orange": 56,
     "Grey": 9,
-    "Red": 125
+    "Red": 126
   }
 }
