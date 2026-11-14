@@ -10396,76 +10396,76 @@
       "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-autograph",
       "https://github.com/koundinyapavan/bangalore-connectivity-map/pull/3"
     ],
-    "area": "Konadasapura",
+    "area": "Whitefield–Kadugodi Road (earlier pin: Konadasapura)",
     "property_type": "apartment",
     "stage_reported": "Developer page: new launch (formerly Brigade Granada, renamed Autograph); K-RERA PRM/KA/RERA/1251/446/PR/071126/009091 (7 Nov 2026 per number date code); 40-acre mixed-use township",
-    "longitude": 77.760092,
-    "latitude": 13.046143,
-    "coordinate_source": "PR #3 head 2ec1fcc: csv",
-    "coordinate_quality": "Inherited PR pin; not independently checked",
-    "review_note": "Same project as Brigade Granada (renamed Autograph, confirmed by the user). Developer page: 1, 2, 3 & 4 BHK from ₹1.07 Cr*, 40 acres, Whitefield–Kadugodi, East Bengaluru. The inherited Granada pin (Konadasapura) is kept; the developer page gives no map point and aggregators place it at Budigere Cross or Kadugodi.",
+    "longitude": 77.7576921,
+    "latitude": 13.0436476,
+    "coordinate_source": "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-autograph",
+    "coordinate_quality": "Developer page Google Maps embed centre (place \"Brigade Autograph\"); about 0.4 km from the earlier Granada pin; entrance unverified",
+    "review_note": "Same project as Brigade Granada (renamed Autograph, confirmed by the user). Developer page: 1, 2, 3 & 4 BHK from ₹1.07 Cr* (692–2,640 sq ft super built-up), 1,898 units on 40 acres, joint venture with Krishna Priya Estates. Possession and tower count are not on the developer page (aggregators say 2030–2032 and 14 towers). The inherited ₹1.45–3.15 Cr range is unverified and the developer starts lower.",
     "record_kind": "Project / society",
     "line_distances": [
       {
         "line": "Purple",
         "metro_status": "Operating",
         "station": "Whitefield (Kadugodi)",
-        "aerial_km": 5.585
+        "aerial_km": 5.303
       },
       {
         "line": "Green",
         "metro_status": "Operating",
         "station": "Sampige Road",
-        "aerial_km": 21.425
+        "aerial_km": 21.097
       },
       {
         "line": "Yellow",
         "metro_status": "Operating",
         "station": "Bommanahalli",
-        "aerial_km": 20.877
+        "aerial_km": 20.497
       },
       {
         "line": "Pink",
         "metro_status": "Operating",
         "station": "Tavarekere",
-        "aerial_km": 21.616
+        "aerial_km": 21.241
       },
       {
         "line": "Pink",
         "metro_status": "Under construction",
         "station": "Nagawara",
-        "aerial_km": 14.642
+        "aerial_km": 14.374
       },
       {
         "line": "Blue",
         "metro_status": "Under construction",
         "station": "Saraswathi Nagar",
-        "aerial_km": 9.965
+        "aerial_km": 9.592
       },
       {
         "line": "Orange",
         "metro_status": "Union-approved Phase 3",
         "station": "Kempapura",
-        "aerial_km": 16.831
+        "aerial_km": 16.569
       },
       {
         "line": "Grey",
         "metro_status": "Union-approved Phase 3",
         "station": "Hosahalli",
-        "aerial_km": 24.816
+        "aerial_km": 24.482
       },
       {
         "line": "Red",
         "metro_status": "State-approved proposal; Union approval not verified",
         "station": "Carmelaram",
-        "aerial_km": 16.959
+        "aerial_km": 16.606
       }
     ],
     "nearest_running_or_uc": {
       "line": "Purple",
       "metro_status": "Operating",
       "station": "Whitefield (Kadugodi)",
-      "aerial_km": 5.585
+      "aerial_km": 5.303
     },
     "buyer_fit": "Not established: verify 3 BHK stock, density, walking route and all-in price",
     "checked_date": "2026-11-14",
