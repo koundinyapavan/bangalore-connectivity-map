@@ -29,8 +29,8 @@ const STATUS_LABEL={ready:'Reported ready / resale',uc:'Reported under construct
 const CORR_TRANSIT={
   East:'Purple operates through Whitefield. Blue ORR is under construction; Red Hebbal–Sarjapur remains a proposal with Union approval unverified.',
   North:'Blue airport corridor is under construction. Compare station access and interchange time separately from airport-road proximity.',
-  South:'Green and Yellow operate. Pink is under construction. Check the station and section relevant to the property.',
-  Central:'Purple and Green operate; Pink is under construction.',
+  South:'Green and Yellow operate. The Pink elevated stretch has opened (Kalena Agrahara–Tavarekere); its underground section is under construction. Check the station and section relevant to the property.',
+  Central:'Purple and Green operate; the Pink underground section is under construction.',
   West:'Purple and Green operate. Orange and Grey form Union-approved Phase 3; approval is not an opening guarantee.'
 };
 function upcomingSchedule(p){return p.upcoming?'<div style="margin-top:5px"><small>Reported upcoming project. Confirm the registered phase, construction stage and payment terms.</small></div>':'';}

@@ -446,9 +446,9 @@
     ]
   },
   {
-    "name": "Pink Line (UC)",
+    "name": "Pink Line — Kalena Agrahara–Tavarekere (elevated, opened Nov 2026)",
     "color": "#E6007E",
-    "status": "uc",
+    "status": "op",
     "pts": [
       [
         "Kalena Agrahara",
@@ -475,6 +475,18 @@
         12.91693,
         77.59993
       ],
+      [
+        "Tavarekere",
+        12.9295,
+        77.6005
+      ]
+    ]
+  },
+  {
+    "name": "Pink Line — Tavarekere–Nagawara (underground, UC)",
+    "color": "#E6007E",
+    "status": "uc",
+    "pts": [
       [
         "Tavarekere",
         12.9295,

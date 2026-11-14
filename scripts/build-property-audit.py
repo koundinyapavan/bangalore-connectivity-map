@@ -54,14 +54,18 @@ for r in rs:
  if r['property_name']=='Akme Ballet':p.update(status='unknown',poss='Legacy under-construction label disputed; completion not independently established',upcoming=False)
  # Recovered launch/sales labels do not by themselves prove construction on site.
  if not old and p['status']=='unknown':p['poss']='Not confirmed'
+ # Optional developer-sourced fields on new records (never inherited or invented).
+ if not old:
+  for k,dst in [('corridor','corr'),('config','config'),('price_min','min'),('price_max','max'),('possession','poss'),('map_status','status')]:
+   if r.get(k) is not None:p[dst]=r[k]
  p['sources']=[u for u in r['sources'] if u.startswith('https://')]
  p['coordinateSource']=r.get('coordinate_source','');p['coordinateQuality']=r['coordinate_quality']
  p['stageSource']=next((u for u in p['sources'] if 'github.com/' not in u),None) if st.startswith(('Completed on','Mixed:')) else None
- p['fieldReview']={'identity':r['evidence'],'coordinates':r['coordinate_quality'],'stage':st,'price':'Inherited, unverified project-wide asking range' if old and p['min'] is not None else 'Unknown','configuration':'Inherited; 3 BHK availability unverified' if old else 'Unknown','possession':'Inherited target; not independently verified' if old else 'Unknown'}
- p['fieldSources']={'identity':{'urls':p['sources'],'reviewed':'2026-10-25','claim':r['evidence']},'coordinates':{'source':p['coordinateSource'],'quality':p['coordinateQuality']},'stage':{'source':p['stageSource'],'claim':st},'price':{'source':'https://github.com/projectescape/bangalore-connectivity-map/blob/4ac25831fd277c15d9e7d9f962e621a7d2fff10d/data.js' if old else None,'quote_date':None,'verified':False},'possession':{'source':p['stageSource'],'verified':False}}
+ p['fieldReview']={'identity':r['evidence'],'coordinates':r['coordinate_quality'],'stage':st,'price':'Inherited, unverified project-wide asking range' if old and p['min'] is not None else r.get('price_note') or 'Unknown','configuration':'Inherited; 3 BHK availability unverified' if old else 'Unknown','possession':'Inherited target; not independently verified' if old else 'Unknown'}
+ p['fieldSources']={'identity':{'urls':p['sources'],'reviewed':r.get('checked_date','2026-10-25'),'claim':r['evidence']},'coordinates':{'source':p['coordinateSource'],'quality':p['coordinateQuality']},'stage':{'source':p['stageSource'],'claim':st},'price':{'source':'https://github.com/projectescape/bangalore-connectivity-map/blob/4ac25831fd277c15d9e7d9f962e621a7d2fff10d/data.js' if old else None,'quote_date':None,'verified':False},'possession':{'source':p['stageSource'],'verified':False}}
  p['legacyName']=old['name'] if old else None
  p['legacyNames']=list(matches)
- p['checkedDate']='2026-10-25';p['auditNote']=r.get('review_note','');p['legacy']=old is not None
+ p['checkedDate']=r.get('checked_date','2026-10-25');p['auditNote']=r.get('review_note','');p['legacy']=old is not None
  r['map_name']=p['name'];mapped.append(p)
 # Complete restoration pass: uncertainty may qualify an old listing, but must
 # not silently delete it. Reuse only the original point, visibly marked for
