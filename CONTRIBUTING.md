@@ -10,13 +10,16 @@ Thanks for helping make this map more accurate! The most valuable contributions 
 ## How to contribute
 
 1. **Fork** this repository and create a branch (`fix/sobha-oakshire-gps`, `add/godrej-park-world`, …).
-2. Make your edit in `index.html` (it's a single self-contained file — all data lives in JS arrays near the bottom).
+2. Make your edit in the relevant data module:
+   - Projects: `data/properties.js` (`PROPS`)
+   - Metro, K-RIDE, ring roads, PRR interchanges: `data/transit.js` (`METRO`, `KRIDE`, `ROADS`, `PRR_IC`)
+   - Bottlenecks, tech hubs, schools, hospitals: `data/context.js` (`BOTTLE`, `HUBS`, `SCHOOLS`, `HOSP`)
 3. Open a **pull request** describing the change and citing a source (developer page, RERA, Google Maps pin, DPR, news article).
 4. A maintainer reviews and merges. Direct pushes to `main` are disabled.
 
 ## Data conventions
 
-Each project is one object in the `PROPS` array:
+Each project is one object in the `PROPS` array in `data/properties.js`:
 
 ```js
 {
@@ -44,8 +47,8 @@ Each project is one object in the `PROPS` array:
 
 ## Transit / road data
 
-Metro lines live in `METRO`, suburban rail in `KRIDE`, roads in `ROADS`, and PRR interchanges in `PRR_IC`. Each is a list of `[label, lat, lng]` station points or `[lat, lng]` path points. Cite a DPR or official source for alignment changes.
+Metro lines (`METRO`), suburban rail (`KRIDE`), roads (`ROADS`), and PRR interchanges (`PRR_IC`) live in `data/transit.js`. Each is a list of `[label, lat, lng]` station points or `[lat, lng]` path points. Cite a DPR or official source for alignment changes.
 
 ## Validation
 
-After editing, open `index.html` in a browser and confirm it loads with no console errors and your marker appears where expected. Please attach a screenshot to your PR when it's a visual change.
+Run `node --test tests/smoke.test.js`, then serve the repo locally (`python3 -m http.server 8000`) and open it in a browser to confirm it loads with no console errors and your marker appears where expected. Please attach a screenshot to your PR when it's a visual change.

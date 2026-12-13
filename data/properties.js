@@ -1,4 +1,20 @@
-const PROPS = [
+/* ---------------- PROPERTY METADATA ---------------- */
+export const TYPECOLOR = {
+  villa: '#C0392B',
+  apartment: '#2E86C1',
+  plot: '#8E44AD'
+};
+
+export const CORR_TRANSIT = {
+  East: 'ORR/Whitefield tech belt — Purple metro (live) + Blue ORR (~2028) + Kanaka suburban (~2029). Sarjapur end: no near-term metro (Red 3A ~2033+).',
+  North: 'Airport/Manyata corridor — Blue airport metro (2027–28) + Sampige/Kanaka suburban (~2029). Devanahalli is not an ORR commute.',
+  South: 'Bannerghatta / E-City / Kanakapura — Pink (~2026, Bannerghatta) · Yellow (live, E-City/Hosur Rd) · Green (live, Kanakapura).',
+  Central: 'Central Bengaluru — Purple/Green (live) + Pink (~2026).',
+  West: 'West Bengaluru — Purple/Green metro (live).'
+};
+
+/* ---------------- PROPERTIES ---------------- */
+export const PROPS = [
   {name:'Prestige Park Grove (Residences)',dev:'Prestige',type:'apartment',corr:'East',area:'Kadugodi / Whitefield',lat:13.019068,lng:77.757448,min:1.1,max:5.67,status:'uc',poss:'Dec 2027',config:'1-4 BHK apts',upcoming:true,geo:'geocoded'},
   {name:'The Willows @ Park Grove',dev:'Prestige',type:'villa',corr:'East',area:'Kadugodi / Whitefield',lat:13.019068,lng:77.757448,min:7.5,max:12.0,status:'uc',poss:'Dec 2027',config:'4 BHK villas',upcoming:true,geo:'geocoded'},
   {name:'Prestige White Meadows',dev:'Prestige',type:'villa',corr:'East',area:'Whitefield',lat:12.976833,lng:77.751838,min:6.4,max:15.0,status:'ready',poss:'Ready',config:'4/5 BHK ultra-luxury villas',upcoming:false,geo:'geocoded'},
@@ -156,27 +172,3 @@ const PROPS = [
   {name:'Adarsh Tranquille',dev:'Adarsh',type:'villa',corr:'North',area:'Chikkagubbi / Hennur Bagalur Rd',lat:13.082743,lng:77.660112,min:3.91,max:5.0,status:'ready',poss:'Ready',config:'4 BHK villas',upcoming:false,geo:'verified'},
   {name:'Adarsh Greens',dev:'Adarsh',type:'apartment',corr:'North',area:'Kogilu (Jakkur/Thanisandra)',lat:13.096247,lng:77.612281,min:0.85,max:1.3,status:'ready',poss:'Ready 2024',config:'1/2 BHK apts',upcoming:false,geo:'verified'},
 ];
-
-/* ---------------- LAYERS ---------------- */
-const DASH={op:null,uc:'8,7',pl:'3,7'};
-const metroLayer=L.layerGroup(),krideLayer=L.layerGroup(),roadsLayer=L.layerGroup(),bottLayer=L.layerGroup(),ringsLayer=L.layerGroup(),schoolLayer=L.layerGroup(),hospLayer=L.layerGroup(),propLayer=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:46,spiderfyOnMaxZoom:true,showCoverageOnHover:false,disableClusteringAtZoom:15});
-
-METRO.forEach(l=>{
-  L.polyline(l.pts.map(p=>[p[1],p[2]]),{color:l.color,weight:5,opacity:l.status==='pl'?0.6:0.9,dashArray:DASH[l.status]}).bindTooltip(l.name,{sticky:true}).addTo(metroLayer);
-  l.pts.forEach(p=>L.circleMarker([p[1],p[2]],{radius:3.4,color:'#fff',weight:1,fillColor:l.color,fillOpacity:1}).bindTooltip(p[0]+' · '+l.name,{direction:'top'}).addTo(metroLayer));
-});
-KRIDE.forEach(l=>{
-  L.polyline(l.pts.map(p=>[p[1],p[2]]),{color:l.color,weight:4,opacity:0.85,dashArray:'6,6'}).bindTooltip(l.name,{sticky:true}).addTo(krideLayer);
-  l.pts.forEach(p=>L.circleMarker([p[1],p[2]],{radius:3,color:'#fff',weight:1,fillColor:l.color,fillOpacity:1}).bindTooltip(p[0]+' · '+l.name,{direction:'top'}).addTo(krideLayer));
-});
-ROADS.forEach(r=>L.polyline(r.pts,{color:r.color,weight:4,opacity:0.9,dashArray:r.dash}).bindTooltip(r.name,{sticky:true}).addTo(roadsLayer));
-const PRR_IC=[['IC1 · Tumkur Rd / Madavara (start · NICE jn)',13.0550,77.4750],['IC2 · Hesaraghatta Rd',13.0950,77.5100],['IC3 · Doddaballapur Rd',13.1220,77.5530],['IC4 · Bellary Rd (NH-44)',13.1190,77.6050],['IC5 · Hennur Rd (Byrathi)',13.0680,77.6560],['IC6 · Old Madras Rd (NH-75)',13.0190,77.7180],['IC7 · Whitefield (Kannamangala)',13.0030,77.7460],['IC8 · Channasandra / Seegehalli',12.9850,77.7620],['IC9 · Sarjapur Rd (Sulikunte)',12.8880,77.7760],['IC10 · Hosur Rd / Dodda Thogur (end · NICE jn)',12.8420,77.6600]];
-PRR_IC.forEach(x=>L.circleMarker([x[1],x[2]],{radius:4,color:'#fff',weight:1,fillColor:'#8d99ae',fillOpacity:1}).bindTooltip(x[0]+' — PRR interchange',{direction:'top'}).addTo(roadsLayer));
-BOTTLE.forEach(b=>L.marker([b[1],b[2]],{icon:L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#e63946;border:2px solid #fff;border-radius:50%;text-align:center;color:#fff;font-size:10px;line-height:12px;font-weight:900">!</div>',iconSize:[14,14],iconAnchor:[7,7]})}).bindPopup('<b>'+b[0]+'</b><br>Severe peak-hour choke point').addTo(bottLayer));
-HUBS.forEach(h=>{
-  L.circle([h[1],h[2]],{radius:5000,color:'#4a9eff',weight:1,fill:true,fillOpacity:0.05,dashArray:'4,5'}).addTo(ringsLayer);
-  L.circle([h[1],h[2]],{radius:10000,color:'#4a9eff',weight:1,fill:false,dashArray:'2,6',opacity:0.5}).addTo(ringsLayer);
-  L.marker([h[1],h[2]],{icon:L.divIcon({className:'',html:'<div style="width:11px;height:11px;background:#111;border:2px solid #fff;transform:rotate(45deg)"></div>',iconSize:[11,11],iconAnchor:[6,6]})}).bindPopup('<b>'+h[0]+'</b><br>Tech hub · 5 km &amp; 10 km rings').bindTooltip(h[0],{direction:'top'}).addTo(ringsLayer);
-});
-SCHOOLS.forEach(s=>L.marker([s[1],s[2]],{icon:L.divIcon({className:'',html:'<div style="width:12px;height:12px;background:#2a9d8f;border:1px solid #fff;border-radius:2px"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).bindPopup('<b>'+s[0]+'</b><br>International school').bindTooltip(s[0],{direction:'top'}).addTo(schoolLayer));
-HOSP.forEach(h=>L.marker([h[1],h[2]],{icon:L.divIcon({className:'',html:'<div style="width:13px;height:13px;background:#fff;border:1px solid #c1121f;color:#c1121f;font-size:11px;line-height:12px;text-align:center;font-weight:900">+</div>',iconSize:[13,13],iconAnchor:[6,6]})}).bindPopup('<b>'+h[0]+'</b><br>Multispecialty hospital').bindTooltip(h[0],{direction:'top'}).addTo(hospLayer));
