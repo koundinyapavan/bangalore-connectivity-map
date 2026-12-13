@@ -44,16 +44,20 @@ This tool makes that future visible.
 
 ## Run locally
 
-No build step. It's a single self-contained file.
+No build step or npm install required — the app uses native ES modules (`data/transit.js`, `data/context.js`, `data/properties.js`, `js/filters.js`, `js/layers.js`, `js/app.js`). Serve the folder over any local static HTTP server:
 
 ```bash
-# clone, then just open it:
-open index.html          # macOS
-# or: xdg-open index.html # Linux
-# or double-click index.html
+python3 -m http.server 8000
+# then open http://localhost:8000
 ```
 
-Everything (Leaflet + marker-cluster + tiles) loads from public CDNs, so you just need an internet connection.
+Run the zero-dependency smoke test suite with Node.js (v22+):
+
+```bash
+node --test tests/smoke.test.js
+```
+
+Everything else (Leaflet + marker-cluster + tiles) loads from public CDNs, so you just need an internet connection.
 
 ## Data & accuracy
 
