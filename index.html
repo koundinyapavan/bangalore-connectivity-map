@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Bangalore Connectivity &amp; Real-Estate Map — Metro, Suburban Rail, Ring Roads &amp; Tier-1/2 Projects</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23171a21' stroke='%234a9eff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e9c46a'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -12,105 +13,157 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div id="map"></div>
+<div id="app">
+  <!-- LEFT SIDEBAR (Desktop/Tablet) / BOTTOM SHEET (Mobile) -->
+  <aside id="controls" class="sidebar" data-sheet="peek" aria-label="Properties, Filters and Guide">
+    <!-- Mobile drag / tap handle -->
+    <div id="sheetHandle" class="sheet-handle" role="button" tabindex="0" aria-label="Toggle property sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-peek-row">
+        <span class="sheet-peek-title"><strong id="sheetCount">155</strong> properties</span>
+        <span class="sheet-peek-cta" id="sheetToggleLabel">Browse ▲</span>
+      </div>
+    </div>
 
-<!-- VERDICT / CONTEXT -->
-<div id="verdict" class="panel">
-  <div class="phead"><h1>Bangalore Connectivity Map</h1><button class="collapse" data-target="verdict" title="Collapse">–</button></div>
-  <div class="pbody">
-  <p class="sub">Real GPS basemap — switch Map / Dark / Satellite (bottom-left) · data verified Aug 2026. Toggle layers &amp; filters at right; click any marker or list row.</p>
+    <!-- Desktop header -->
+    <div class="sidebar-header">
+      <div class="sidebar-title-wrap">
+        <h1>Bangalore Connectivity Map</h1>
+        <p class="sub">Real GPS basemap · data verified Aug 2026</p>
+      </div>
+      <button id="sidebarCollapseBtn" class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
+    </div>
 
-  <div style="background:#12251b;border:1px solid #1f5c43;border-radius:8px;padding:7px 9px">
-    <b style="font-size:12px">Metro reality vs. the "full network" map</b>
-    <p style="margin:5px 0 0"><b>Reality-adjusted timelines.</b> Bangalore infra historically overruns official dates by 30–100% (Yellow Line slipped ~5 yrs; airport metro pushed repeatedly). So dates below = <i>official → realistic</i>. Running today: <b>Purple, Green, Yellow</b>. Under construction: <b>Pink</b> (off. 2026 → real <b>2028–29</b>), <b>Blue/ORR+Airport</b> (off. 2027 → real <b>2028–30</b>). Far off: <b>Orange</b> (off. ~2030 → real <b>2032–34</b>), <b>Red Hebbal–Sarjapur</b> (not sanctioned → <b>2035+, uncertain</b>). Suburban rail (K-RIDE, 4 corridors, ~148 km): Sampige C1, Mallige C2, Parijaata C3, Kanaka C4 — official 2026 already blown; realistic first sections <b>2029–30</b>, full network <b>2031–34</b>.</p>
-  </div>
+    <!-- Pinned search + sort + reset (desktop; on mobile search is in top floating bar) -->
+    <div class="sidebar-search">
+      <input id="search" type="search" placeholder="Search name, builder, area (e.g. Mizu, Sobha)…" autocomplete="off">
+      <div class="row2">
+        <select id="sort" aria-label="Sort properties">
+          <option value="def">Sort: default</option>
+          <option value="pmin">Price: low → high</option>
+          <option value="pmax">Price: high → low</option>
+          <option value="soon">Completion: soonest</option>
+          <option value="late">Completion: latest</option>
+          <option value="name">Name: A → Z</option>
+        </select>
+        <button id="reset" title="Reset all filters">Reset</button>
+      </div>
+      <div class="status-bar">
+        <span class="hint" id="count">155 of 155 shown</span>
+        <button id="sheetExpandBtn" class="sheet-expand-btn" title="Expand sheet">Full ⤢</button>
+      </div>
+    </div>
 
-  <h2>Metro status &amp; odds</h2>
-  <table>
-    <tr><th>Line</th><th>Status / ETA</th><th>Odds</th></tr>
-    <tr><td><span class="dot" style="background:#7B2D8E"></span>Purple</td><td><span class="pill op">Running</span></td><td>—</td></tr>
-    <tr><td><span class="dot" style="background:#00953B"></span>Green</td><td><span class="pill op">Running</span></td><td>—</td></tr>
-    <tr><td><span class="dot" style="background:#E0A800"></span>Yellow</td><td><span class="pill op">Running</span> (E-City)</td><td>—</td></tr>
-    <tr><td><span class="dot" style="background:#E6007E"></span>Pink</td><td><span class="pill uc">UC</span> off.'26 → <b>real '28–29</b></td><td>high</td></tr>
-    <tr><td><span class="dot" style="background:#29A3DD"></span>Blue</td><td><span class="pill uc">UC</span> off.'27 → <b>real '28–30</b></td><td>high</td></tr>
-    <tr><td><span class="dot" style="background:#E8720C"></span>Orange</td><td><span class="pill pl">Sanctioned</span> → <b>real '32–34</b></td><td>med</td></tr>
-    <tr><td><span class="dot" style="background:#D64545"></span>Red 3A</td><td><span class="pill pl">Proposed</span> → <b>'35+ ?</b></td><td>low</td></tr>
-  </table>
+    <!-- 3 Clean Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Sidebar sections">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="list">
+        Properties <span class="tab-pill" id="lcount">155</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="filters">
+        Filters <span class="tab-pill badge-hidden" id="filterBadge">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="guide">
+        Guide
+      </button>
+    </nav>
 
-  <h2>Road / masterplan</h2>
-  <table>
-    <tr><td><span class="sw" style="border-top-color:#8d99ae;border-top-style:dashed"></span>PRR / BBC</td><td>73 km · land acq. slow · off.'29 → <b>real '32–35+</b></td></tr>
-    <tr><td><span class="sw" style="border-top-color:#264653;border-top-style:solid"></span>NICE Rd</td><td>operational · closes the ring with PRR</td></tr>
-    <tr><td><span class="sw" style="border-top-color:#6c757d;border-top-style:dashed"></span>STRR (NH-948A)</td><td>freight bypass · mostly done '26–'27</td></tr>
-    <tr><td><span class="sw" style="border-top-color:#E67E22;border-top-style:dotted"></span>Hebbal–Silk Bd tunnel</td><td>approved '25 · <b>unfunded</b> (low)</td></tr>
-  </table>
+    <!-- TAB 1: PROPERTIES LIST -->
+    <div class="tab-panel active" id="tab-list" role="tabpanel">
+      <label class="labels-toggle"><input type="checkbox" id="lLabels"> Show property name labels on map</label>
+      <div id="listBody"></div>
+    </div>
 
-  <h2>Reading the property pins</h2>
-  <p style="margin:2px 0"><span class="dot" style="background:#C0392B"></span> Villa &nbsp; <span class="dot" style="background:#2E86C1"></span> Apartment &nbsp; <span class="dot" style="background:#8E44AD"></span> Plot</p>
-  <p style="margin:2px 0"><span class="rn">★ gold ring</span> = <b>upcoming project</b> (under construction) — a chance to enter pre-completion as the metro / suburban-rail / ring-road network matures around it.</p>
-  <p class="hint">Transit/road dates show <i>official → realistic</i> (history-adjusted; Bangalore infra typically slips 30–100%). Developer possession dates in pins are RERA/builder targets and also commonly slip 12–24 months — treat them as optimistic. Line paths are schematic segments between real station coordinates on a real basemap; project pins are geocoded via Google Places (project-level); a few remain approximate (locality-level) and are labelled as such in their popup. Verify exact GPS + RERA + current price before acting. Sources: BMRCL/K-RIDE/BDA + developer listings, Aug 2026.</p>
-  </div>
-</div>
+    <!-- TAB 2: FILTERS -->
+    <div class="tab-panel" id="tab-filters" role="tabpanel">
+      <h2>Property type</h2>
+      <label><input type="checkbox" class="fType" value="villa" checked><span class="dot" style="background:#C0392B"></span> Villas</label>
+      <label><input type="checkbox" class="fType" value="apartment" checked><span class="dot" style="background:#2E86C1"></span> Luxury apartments</label>
+      <label><input type="checkbox" class="fType" value="plot" checked><span class="dot" style="background:#8E44AD"></span> Villa plots</label>
 
-<!-- CONTROLS -->
-<div id="controls" class="panel">
-  <div class="phead"><h1 style="font-size:13px">Filters &amp; Layers</h1><button class="collapse" data-target="controls" title="Collapse">–</button></div>
-  <div class="pbody">
+      <h2>Possession status</h2>
+      <label><input type="checkbox" class="fStatus" value="ready" checked> Ready to move / resale</label>
+      <label><input type="checkbox" class="fStatus" value="uc" checked> Under construction (2028–31) <span class="rn">★</span></label>
 
-  <input id="search" placeholder="Search name / builder / area…" autocomplete="off">
-  <div class="row2">
-    <select id="sort">
-      <option value="def">Sort: default</option>
-      <option value="pmin">Price: low → high</option>
-      <option value="pmax">Price: high → low</option>
-      <option value="soon">Completion: soonest</option>
-      <option value="late">Completion: latest</option>
-      <option value="name">Name: A → Z</option>
-    </select>
-    <button id="reset" title="Reset all filters">Reset</button>
-  </div>
+      <h2>Price band</h2>
+      <label><input type="checkbox" class="fBand" value="lo" checked> &lt; ₹3 Cr</label>
+      <label><input type="checkbox" class="fBand" value="mid" checked> ₹3–6 Cr</label>
+      <label><input type="checkbox" class="fBand" value="hi" checked> ₹6 Cr +</label>
 
-  <h2>Property type</h2>
-  <label><input type="checkbox" class="fType" value="villa" checked><span class="dot" style="background:#C0392B"></span> Villas</label>
-  <label><input type="checkbox" class="fType" value="apartment" checked><span class="dot" style="background:#2E86C1"></span> Luxury apartments</label>
-  <label><input type="checkbox" class="fType" value="plot" checked><span class="dot" style="background:#8E44AD"></span> Villa plots</label>
+      <h2>Completion window</h2>
+      <label><input type="checkbox" class="fComplete" value="ready" checked> Ready / ≤2026</label>
+      <label><input type="checkbox" class="fComplete" value="y2728" checked> 2027–2028</label>
+      <label><input type="checkbox" class="fComplete" value="y2931" checked> 2029–2031 <span class="rn">★</span></label>
+      <label><input type="checkbox" class="fComplete" value="y32" checked> 2032+</label>
 
-  <h2>Possession status</h2>
-  <label><input type="checkbox" class="fStatus" value="ready" checked> Ready to move / resale</label>
-  <label><input type="checkbox" class="fStatus" value="uc" checked> Under construction (2028–31) <span class="rn">★</span></label>
+      <h2>Builder <small>(click to toggle)</small></h2>
+      <div class="chipwrap" id="devChips"></div>
 
-  <h2>Price band</h2>
-  <label><input type="checkbox" class="fBand" value="lo" checked> &lt; ₹3 Cr</label>
-  <label><input type="checkbox" class="fBand" value="mid" checked> ₹3–6 Cr</label>
-  <label><input type="checkbox" class="fBand" value="hi" checked> ₹6 Cr +</label>
-  <h2>Completion window</h2>
-  <label><input type="checkbox" class="fComplete" value="ready" checked> Ready / ≤2026</label>
-  <label><input type="checkbox" class="fComplete" value="y2728" checked> 2027–2028</label>
-  <label><input type="checkbox" class="fComplete" value="y2931" checked> 2029–2031 <span class="rn">★</span></label>
-  <label><input type="checkbox" class="fComplete" value="y32" checked> 2032+</label>
+      <h2>Corridor</h2>
+      <div class="chipwrap" id="corrChips"></div>
+    </div>
 
-  <h2>Builder <small>(click to isolate)</small></h2>
-  <div class="chipwrap" id="devChips"></div>
-  <h2>Corridor</h2>
-  <div class="chipwrap" id="corrChips"></div>
+    <!-- TAB 3: GUIDE / VERDICT -->
+    <div class="tab-panel" id="verdict" role="tabpanel">
+      <div class="callout">
+        <b>Metro reality vs. the "full network" map</b>
+        <p><b>Reality-adjusted timelines.</b> Bangalore infra historically overruns official dates by 30–100% (Yellow Line slipped ~5 yrs; airport metro pushed repeatedly). So dates below = <i>official → realistic</i>. Running today: <b>Purple, Green, Yellow</b>. Under construction: <b>Pink</b> (off. 2026 → real <b>2028–29</b>), <b>Blue/ORR+Airport</b> (off. 2027 → real <b>2028–30</b>). Far off: <b>Orange</b> (off. ~2030 → real <b>2032–34</b>), <b>Red Hebbal–Sarjapur</b> (not sanctioned → <b>2035+, uncertain</b>). Suburban rail (K-RIDE, 4 corridors, ~148 km): Sampige C1, Mallige C2, Parijaata C3, Kanaka C4 — official 2026 already blown; realistic first sections <b>2029–30</b>, full network <b>2031–34</b>.</p>
+      </div>
 
-  <label style="margin-top:6px"><input type="checkbox" id="lLabels"> Show property name labels (best with filters on)</label>
+      <h2>Metro status &amp; odds</h2>
+      <table>
+        <tr><th>Line</th><th>Status / ETA</th><th>Odds</th></tr>
+        <tr><td><span class="dot" style="background:#7B2D8E"></span>Purple</td><td><span class="pill op">Running</span></td><td>—</td></tr>
+        <tr><td><span class="dot" style="background:#00953B"></span>Green</td><td><span class="pill op">Running</span></td><td>—</td></tr>
+        <tr><td><span class="dot" style="background:#E0A800"></span>Yellow</td><td><span class="pill op">Running</span> (E-City)</td><td>—</td></tr>
+        <tr><td><span class="dot" style="background:#E6007E"></span>Pink</td><td><span class="pill uc">UC</span> off.'26 → <b>real '28–29</b></td><td>high</td></tr>
+        <tr><td><span class="dot" style="background:#29A3DD"></span>Blue</td><td><span class="pill uc">UC</span> off.'27 → <b>real '28–30</b></td><td>high</td></tr>
+        <tr><td><span class="dot" style="background:#E8720C"></span>Orange</td><td><span class="pill pl">Sanctioned</span> → <b>real '32–34</b></td><td>med</td></tr>
+        <tr><td><span class="dot" style="background:#D64545"></span>Red 3A</td><td><span class="pill pl">Proposed</span> → <b>'35+ ?</b></td><td>low</td></tr>
+      </table>
 
-  <h2>Transit &amp; roads</h2>
-  <label><input type="checkbox" id="lMetro" checked> Namma Metro</label>
-  <label><input type="checkbox" id="lKride" checked> K-RIDE suburban rail</label>
-  <label><input type="checkbox" id="lRoads"> Ring roads (PRR / NICE / STRR / tunnel)</label>
-  <label><input type="checkbox" id="lBott"> Traffic bottlenecks</label>
+      <h2>Road / masterplan</h2>
+      <table>
+        <tr><td><span class="sw" style="border-top-color:#8d99ae;border-top-style:dashed"></span>PRR / BBC</td><td>73 km · land acq. slow · off.'29 → <b>real '32–35+</b></td></tr>
+        <tr><td><span class="sw" style="border-top-color:#264653;border-top-style:solid"></span>NICE Rd</td><td>operational · closes the ring with PRR</td></tr>
+        <tr><td><span class="sw" style="border-top-color:#6c757d;border-top-style:dashed"></span>STRR (NH-948A)</td><td>freight bypass · mostly done '26–'27</td></tr>
+        <tr><td><span class="sw" style="border-top-color:#E67E22;border-top-style:dotted"></span>Hebbal–Silk Bd tunnel</td><td>approved '25 · <b>unfunded</b> (low)</td></tr>
+      </table>
 
-  <h2>Context</h2>
-  <label><input type="checkbox" id="lRings"> Tech-hub buffers (5 &amp; 10 km)</label>
-  <label><input type="checkbox" id="lSchools"> International schools</label>
-  <label><input type="checkbox" id="lHosp"> Multispecialty hospitals</label>
-  <p class="hint" id="count"></p>
+      <h2>Reading the property pins</h2>
+      <p style="margin:4px 0"><span class="dot" style="background:#C0392B"></span> Villa &nbsp; <span class="dot" style="background:#2E86C1"></span> Apartment &nbsp; <span class="dot" style="background:#8E44AD"></span> Plot</p>
+      <p style="margin:4px 0"><span class="rn">★ gold ring</span> = <b>upcoming project</b> (under construction) — a chance to enter pre-completion as the metro / suburban-rail / ring-road network matures around it.</p>
+      <p class="hint">Transit/road dates show <i>official → realistic</i> (history-adjusted; Bangalore infra typically slips 30–100%). Developer possession dates in pins are RERA/builder targets and also commonly slip 12–24 months — treat them as optimistic. Line paths are schematic segments between real station coordinates on a real basemap; project pins are geocoded via Google Places (project-level); a few remain approximate (locality-level) and are labelled as such in their popup. Verify exact GPS + RERA + current price before acting. Sources: BMRCL/K-RIDE/BDA + developer listings, Aug 2026.</p>
+    </div>
+  </aside>
 
-  <h2>All properties (<span id="lcount">144</span>) — click to zoom</h2>
-  <div id="listBody"></div>
-  </div>
+  <!-- MAP STAGE -->
+  <main id="mapStage">
+    <div id="map"></div>
+
+    <!-- Desktop collapsed-sidebar restore button -->
+    <button id="sidebarExpandBtn" class="sidebar-expand-btn" title="Show sidebar" aria-label="Show sidebar">☰ Properties &amp; Filters</button>
+
+    <!-- Floating Top Overlay: Mobile Search + Quick Layer Pills (both Desktop & Mobile) -->
+    <div id="mapTopOverlay">
+      <div class="mobile-search-bar">
+        <input id="mobileSearch" type="search" placeholder="Search Mizu, Sobha, Whitefield…" autocomplete="off" aria-label="Search properties">
+        <button id="mobileFilterBtn" class="mobile-action-btn" title="Filters" aria-label="Open filters">
+          Filters <span class="tab-pill badge-hidden" id="mobileFilterBadge">0</span>
+        </button>
+        <button id="mobileGuideBtn" class="mobile-action-btn mobile-icon-btn" title="Metro & Infra Guide" aria-label="Open guide">i</button>
+      </div>
+
+      <div id="layerBar" class="layer-bar" role="group" aria-label="Map layers">
+        <label class="layer-pill"><input type="checkbox" id="lMetro" checked><span>Metro</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lKride" checked><span>K-RIDE</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lRoads"><span>Ring Roads</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lBott"><span>Bottlenecks</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lRings"><span>Tech Hubs</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lSchools"><span>Schools</span></label>
+        <label class="layer-pill"><input type="checkbox" id="lHosp"><span>Hospitals</span></label>
+      </div>
+    </div>
+  </main>
 </div>
 
 <script type="module" src="js/app.js"></script>

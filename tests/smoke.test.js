@@ -235,10 +235,12 @@ test('index.html loads ES module entry point and contains required DOM IDs', () 
   assert.ok(!html.includes('<script src="app.js"></script>'));
 
   const requiredIds = [
-    'map', 'verdict', 'controls', 'search', 'sort', 'reset',
-    'devChips', 'corrChips', 'lLabels', 'lMetro', 'lKride',
-    'lRoads', 'lBott', 'lRings', 'lSchools', 'lHosp',
-    'count', 'lcount', 'listBody'
+    'app', 'map', 'mapStage', 'verdict', 'controls', 'search', 'mobileSearch',
+    'sort', 'reset', 'devChips', 'corrChips', 'lLabels', 'lMetro', 'lKride',
+    'lRoads', 'lBott', 'lRings', 'lSchools', 'lHosp', 'layerBar',
+    'count', 'lcount', 'sheetCount', 'listBody', 'sheetHandle',
+    'sidebarCollapseBtn', 'sidebarExpandBtn', 'mobileFilterBtn', 'mobileGuideBtn',
+    'filterBadge', 'mobileFilterBadge'
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `index.html missing element id="${id}"`);

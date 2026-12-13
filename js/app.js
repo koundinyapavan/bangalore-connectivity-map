@@ -12,6 +12,8 @@ import {
 import { createBasemaps, createAllLayers } from './layers.js';
 
 const L = globalThis.L;
+const MOBILE_BREAKPOINT = 768;
+const ALL_DEVS = getDevelopers(PROPS);
 
 const map = L.map('map', { zoomControl: true }).setView([12.99, 77.63], 11);
 const basemaps = createBasemaps(L);
@@ -61,7 +63,140 @@ const {
 });
 
 let shownMarkers = [];
+let activeTab = 'list';
 
+const appEl = document.getElementById('app');
+const sidebarEl = document.getElementById('controls');
+const searchEl = document.getElementById('search');
+const mobileSearchEl = document.getElementById('mobileSearch');
+const sheetToggleLabel = document.getElementById('sheetToggleLabel');
+const sheetExpandBtn = document.getElementById('sheetExpandBtn');
+
+function isMobile() {
+  return window.innerWidth < MOBILE_BREAKPOINT;
+}
+
+/* ---------------- TABS & SHEET STATE ---------------- */
+const TAB_PANEL_IDS = {
+  list: 'tab-list',
+  filters: 'tab-filters',
+  guide: 'verdict'
+};
+
+function activateTab(tabName) {
+  if (!TAB_PANEL_IDS[tabName]) return;
+  activeTab = tabName;
+  document.querySelectorAll('.tab').forEach((btn) => {
+    const isMatch = btn.getAttribute('data-tab') === tabName;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+  });
+  Object.entries(TAB_PANEL_IDS).forEach(([key, panelId]) => {
+    const panel = document.getElementById(panelId);
+    if (panel) panel.classList.toggle('active', key === tabName);
+  });
+}
+
+function getSheetState() {
+  return (sidebarEl && sidebarEl.getAttribute('data-sheet')) || 'peek';
+}
+
+function setSheetState(state) {
+  if (!sidebarEl) return;
+  sidebarEl.setAttribute('data-sheet', state);
+  if (sheetToggleLabel) {
+    sheetToggleLabel.textContent = state === 'peek' ? 'Browse ▲' : 'Map ▼';
+  }
+  if (sheetExpandBtn) {
+    sheetExpandBtn.textContent = state === 'full' ? 'Half ⤡' : 'Full ⤢';
+  }
+}
+
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const tabName = btn.getAttribute('data-tab');
+    activateTab(tabName);
+    if (isMobile() && getSheetState() === 'peek') {
+      setSheetState('half');
+    }
+  });
+});
+
+/* Desktop/Tablet sidebar collapse */
+function setSidebarCollapsed(collapsed) {
+  if (!appEl) return;
+  appEl.classList.toggle('sidebar-collapsed', collapsed);
+  setTimeout(() => map.invalidateSize(), 240);
+}
+
+const collapseBtn = document.getElementById('sidebarCollapseBtn');
+if (collapseBtn) collapseBtn.addEventListener('click', () => setSidebarCollapsed(true));
+const expandBtn = document.getElementById('sidebarExpandBtn');
+if (expandBtn) expandBtn.addEventListener('click', () => setSidebarCollapsed(false));
+
+/* Mobile bottom sheet handle (tap + swipe) */
+const sheetHandle = document.getElementById('sheetHandle');
+if (sheetHandle) {
+  let touchStartY = null;
+  let swiped = false;
+
+  sheetHandle.addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+    swiped = false;
+  }, { passive: true });
+
+  sheetHandle.addEventListener('touchend', (e) => {
+    if (touchStartY === null) return;
+    const deltaY = e.changedTouches[0].clientY - touchStartY;
+    touchStartY = null;
+    if (Math.abs(deltaY) < 28) return;
+    swiped = true;
+    const cur = getSheetState();
+    if (deltaY < 0) {
+      setSheetState(cur === 'peek' ? 'half' : 'full');
+    } else {
+      setSheetState(cur === 'full' ? 'half' : 'peek');
+    }
+  }, { passive: true });
+
+  sheetHandle.addEventListener('click', () => {
+    if (swiped) {
+      swiped = false;
+      return;
+    }
+    setSheetState(getSheetState() === 'peek' ? 'half' : 'peek');
+  });
+
+  sheetHandle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setSheetState(getSheetState() === 'peek' ? 'half' : 'peek');
+    }
+  });
+}
+
+if (sheetExpandBtn) {
+  sheetExpandBtn.addEventListener('click', () => {
+    setSheetState(getSheetState() === 'full' ? 'half' : 'full');
+  });
+}
+
+/* Mobile floating top-bar buttons (Filters / Guide) */
+function toggleMobileTab(tabName) {
+  if (getSheetState() !== 'peek' && activeTab === tabName) {
+    setSheetState('peek');
+  } else {
+    activateTab(tabName);
+    setSheetState('half');
+  }
+}
+
+const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+if (mobileFilterBtn) mobileFilterBtn.addEventListener('click', () => toggleMobileTab('filters'));
+const mobileGuideBtn = document.getElementById('mobileGuideBtn');
+if (mobileGuideBtn) mobileGuideBtn.addEventListener('click', () => toggleMobileTab('guide'));
+
+/* ---------------- FILTERING & RENDERING ---------------- */
 function getChecked(cls) {
   return Array.from(document.querySelectorAll(`.${cls}:checked`)).map((el) => el.value);
 }
@@ -70,6 +205,23 @@ function activeChips(id) {
   const container = document.getElementById(id);
   if (!container) return [];
   return Array.from(container.querySelectorAll('.chip.active')).map((el) => el.getAttribute('data-val'));
+}
+
+function updateFilterBadges({ types, statuses, bands, completions, devs, corrs }) {
+  let activeCount = 0;
+  if (types.length < 3) activeCount++;
+  if (statuses.length < 2) activeCount++;
+  if (bands.length < 3) activeCount++;
+  if (completions.length < 4) activeCount++;
+  if (devs.length > 0 && devs.length < ALL_DEVS.length) activeCount++;
+  if (corrs.length > 0 && corrs.length < CORRIDORS.length) activeCount++;
+
+  ['filterBadge', 'mobileFilterBadge'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(activeCount);
+    el.classList.toggle('badge-hidden', activeCount === 0);
+  });
 }
 
 function highlightRow(index) {
@@ -85,6 +237,9 @@ function focusProp(index) {
   const item = shownMarkers[index];
   if (!item) return;
   highlightRow(index);
+  if (isMobile()) {
+    setSheetState('peek');
+  }
   if (propLayer.zoomToShowLayer && item.marker) {
     propLayer.zoomToShowLayer(item.marker, () => {
       if (item.marker.openPopup) item.marker.openPopup();
@@ -99,7 +254,6 @@ function renderProps() {
   propLayer.clearLayers();
   shownMarkers = [];
 
-  const searchEl = document.getElementById('search');
   const sortEl = document.getElementById('sort');
   const labelsEl = document.getElementById('lLabels');
 
@@ -107,7 +261,7 @@ function renderProps() {
   const sortKey = sortEl ? sortEl.value : 'def';
   const showLabels = labelsEl ? labelsEl.checked : false;
 
-  const filtered = filterProperties(PROPS, {
+  const criteria = {
     types: getChecked('fType'),
     statuses: getChecked('fStatus'),
     bands: getChecked('fBand'),
@@ -115,8 +269,11 @@ function renderProps() {
     devs: activeChips('devChips'),
     corrs: activeChips('corrChips'),
     query
-  });
+  };
 
+  updateFilterBadges(criteria);
+
+  const filtered = filterProperties(PROPS, criteria);
   const sorted = sortProperties(filtered, sortKey);
   let rowsHtml = '';
 
@@ -129,7 +286,10 @@ function renderProps() {
       fillColor: TYPECOLOR[prop.type],
       fillOpacity: 1
     })
-      .bindPopup(buildPopupHtml(prop, CORR_TRANSIT))
+      .bindPopup(buildPopupHtml(prop, CORR_TRANSIT), {
+        autoPanPaddingTopLeft: L.point(16, 122),
+        autoPanPaddingBottomRight: L.point(16, 78)
+      })
       .bindTooltip(`${prop.upcoming ? '★ ' : ''}${prop.name}`, {
         permanent: showLabels,
         direction: 'right',
@@ -152,6 +312,8 @@ function renderProps() {
   if (listBody) listBody.innerHTML = rowsHtml;
   const listCount = document.getElementById('lcount');
   if (listCount) listCount.textContent = shownMarkers.length;
+  const sheetCount = document.getElementById('sheetCount');
+  if (sheetCount) sheetCount.textContent = shownMarkers.length;
 }
 
 function buildChips(id, values) {
@@ -168,7 +330,7 @@ function buildChips(id, values) {
   });
 }
 
-buildChips('devChips', getDevelopers(PROPS));
+buildChips('devChips', ALL_DEVS);
 buildChips('corrChips', CORRIDORS);
 
 /* Event delegation for property list rows */
@@ -186,40 +348,45 @@ if (listBodyEl) {
 [metroLayer, krideLayer, propLayer].forEach((layer) => layer.addTo(map));
 renderProps();
 
+/* Sync desktop & mobile search inputs */
+if (searchEl) {
+  searchEl.addEventListener('input', () => {
+    if (mobileSearchEl && mobileSearchEl.value !== searchEl.value) {
+      mobileSearchEl.value = searchEl.value;
+    }
+    renderProps();
+  });
+}
+
+if (mobileSearchEl) {
+  mobileSearchEl.addEventListener('input', () => {
+    if (searchEl && searchEl.value !== mobileSearchEl.value) {
+      searchEl.value = mobileSearchEl.value;
+    }
+    renderProps();
+    if (isMobile() && mobileSearchEl.value.trim() !== '') {
+      activateTab('list');
+      if (getSheetState() === 'peek') setSheetState('half');
+    }
+  });
+}
+
 /* Wire filters */
 document.querySelectorAll('.fType,.fStatus,.fBand,.fComplete').forEach((el) => {
   el.addEventListener('change', renderProps);
 });
 document.getElementById('lLabels').addEventListener('change', renderProps);
-document.getElementById('search').addEventListener('input', renderProps);
 document.getElementById('sort').addEventListener('change', renderProps);
 document.getElementById('reset').addEventListener('click', () => {
   document.querySelectorAll('.fType,.fStatus,.fBand,.fComplete').forEach((el) => {
     el.checked = true;
   });
   document.querySelectorAll('.chip').forEach((chip) => chip.classList.add('active'));
-  document.getElementById('search').value = '';
+  if (searchEl) searchEl.value = '';
+  if (mobileSearchEl) mobileSearchEl.value = '';
   document.getElementById('sort').value = 'def';
   renderProps();
 });
-
-/* Collapsible panels + mobile default */
-document.querySelectorAll('.collapse').forEach((btn) => {
-  btn.addEventListener('click', function () {
-    const panel = document.getElementById(this.getAttribute('data-target'));
-    if (!panel) return;
-    panel.classList.toggle('collapsed');
-    this.textContent = panel.classList.contains('collapsed') ? '+' : '–';
-  });
-});
-if (window.innerWidth < 820) {
-  const verdictPanel = document.getElementById('verdict');
-  if (verdictPanel) {
-    verdictPanel.classList.add('collapsed');
-    const verdictBtn = verdictPanel.querySelector('.collapse');
-    if (verdictBtn) verdictBtn.textContent = '+';
-  }
-}
 
 /* Layer toggles */
 function bindLayerToggle(id, layer) {
@@ -239,3 +406,7 @@ bindLayerToggle('lBott', bottLayer);
 bindLayerToggle('lRings', ringsLayer);
 bindLayerToggle('lSchools', schoolLayer);
 bindLayerToggle('lHosp', hospLayer);
+
+window.addEventListener('resize', () => {
+  map.invalidateSize();
+});
